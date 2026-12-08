@@ -9,7 +9,7 @@ export const profile = {
   degree: "B.Tech, Artificial Intelligence and Data Science",
   institution: "Indian Institute of Technology Jodhpur",
   period: "2023–present",
-  cgpa: "8.69/10",
+  cgpa: "8.87/10",
   introduction:
     "I’m an AI & Data Science undergraduate at IIT Jodhpur, interested in intelligent systems, machine learning, computer vision and software engineering. I like following a problem from the system behind it through to a useful implementation.",
   interests: [
@@ -247,7 +247,7 @@ export const achievementGroups = [
     metrics: [
       {
         index: "01",
-        value: "8.69/10",
+        value: "8.87/10",
         label: "CGPA",
         context: "B.Tech, AI & Data Science · IIT Jodhpur",
         href: "#journey",
