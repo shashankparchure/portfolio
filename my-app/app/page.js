@@ -1,21 +1,29 @@
-'use client'
-import Image from "next/image";
-import Navbar from "./components/Navbar";
-import Header from "./components/Header";
 import About from "./components/About";
-import Work from "./components/Work";
 import Contact from "./components/Contact";
+import Dugout from "./components/Dugout";
 import Footer from "./components/Footer";
+import Header from "./components/Header";
+import Journey from "./components/Journey";
+import Navbar from "./components/Navbar";
+import Playbook from "./components/Playbook";
+import Scoreboard from "./components/Scoreboard";
+import Work from "./components/Work";
 
 export default function Home() {
   return (
     <>
-    <Navbar />
-    <Header />
-    <About />
-    <Work />
-    <Contact />
-    <Footer />
+      <Navbar />
+      <main id="main" tabIndex={-1}>
+        <Header />
+        <About />
+        <Journey />
+        <Playbook />
+        <Work />
+        <Scoreboard />
+        <Dugout />
+        <Contact />
+      </main>
+      <Footer />
     </>
   );
 }

@@ -1,6 +1,3 @@
-import { Outfit } from 'next/font/google';
-
-mjs
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -11,15 +8,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Add your custom colors here
-        lightHover: '#fcf4ff',
-        darkHover: '#2a004a',
-        darkTheme: '#11001F',
+        stadiumBlack: '#07110C',
+        pavilionGreen: '#17271C',
+        electricLime: '#C0FF75',
+        scorecardIvory: '#E9E8DC',
+        borderGreen: '#27352C',
+        mutedSage: '#9AA89B',
+        cardGreen: '#101A14',
+        // Compatibility aliases used by the existing sections during Phase 1.
+        lightHover: '#27352C',
+        darkHover: '#17271C',
+        darkTheme: '#07110C',
       },
       fontFamily: {
-        // Add your custom fonts here
-        Outfit: ["Outfit", "sans-serif"],
-        Ovo: ["Ovo", "serif"]
+        display: ['var(--font-space-grotesk)', 'sans-serif'],
+        body: ['var(--font-inter)', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'monospace'],
+        // Preserve the old utility names until the existing sections are refactored.
+        Outfit: ['var(--font-inter)', 'sans-serif'],
+        Ovo: ['var(--font-inter)', 'sans-serif'],
       },
       boxShadow: {
         'black' : '4px 4px 0 #000',
@@ -30,6 +37,6 @@ export default {
       }
     },
   },
-  darkMode: 'selector',
+  darkMode: 'class',
   plugins: [],
 };

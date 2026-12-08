@@ -1,103 +1,59 @@
-import { assets, infoList, toolsData } from '@/assets/assets'
-import Image from 'next/image'
-import React from 'react'
-import {motion, scale} from 'motion/react'
+import Image from "next/image";
+import profileImage from "@/assets/public/Office_Look_SP.jpg";
+import { profile } from "../data/homepage";
+import SectionHeading from "./SectionHeading";
 
-const About = () => {
+export default function About() {
   return (
-    <motion.div id='about' className='w-full px-[12%] py-10 scroll-mt-20'
-    initial={{opacity: 0}}
-    whileInView={{opacity: 1}}
-    transition={{duration: 1}}
+    <section
+      className="chapter chapter--profile"
+      id="about"
+      aria-labelledby="profile-heading"
     >
-      <motion.h4
-      initial={{opacity: 0, y:-20}}
-      whileInView={{opacity: 1, y:0}}
-      transition={{duration: 0.5, delay:0.3}} 
-      className='text-center mb-2 text-lg font-Ovo'>
-        Introduction</motion.h4>
-      
-      <motion.h2
-      initial={{opacity: 0, y:-20}}
-      whileInView={{opacity: 1, y:0}}
-      transition={{duration: 0.5, delay:0.5}}
-      className='text-center text-5xl font-Ovo'>About Me</motion.h2>
+      <div className="chapter-container profile-layout">
+        <figure className="profile-portrait">
+          <div className="profile-portrait__frame">
+            <Image
+              src={profileImage}
+              alt="Shashank Parchure at a desk with a laptop"
+              sizes="(max-width: 760px) 78vw, 34vw"
+              className="profile-portrait__image"
+            />
+            <span className="profile-portrait__corner" aria-hidden="true">
+              SP<span>.</span>
+            </span>
+          </div>
+          <figcaption>
+            <span>{profile.name}</span>
+            <span>{profile.institution}</span>
+          </figcaption>
+        </figure>
 
-      <motion.div 
-      initial={{opacity: 0}}
-      whileInView={{opacity: 1}}
-      transition={{duration: 0.8}}
-      className='flex w-full flex-col lg:flex-row items-center
-      gap-20 my-20'>
+        <div className="profile-copy">
+          <SectionHeading
+            number="01"
+            label="THE PLAYER PROFILE"
+            title="More than a list of tools."
+            description={profile.introduction}
+            id="profile-heading"
+          />
 
-        <motion.div
-        initial={{opacity: 0, scale:0.9}}
-        whileInView={{opacity: 1, scale:1}}
-        transition={{duration: 0.6}}
-         className='w-64 sm:w-80 rounded-3xl max-w-none'>
-            <Image src={assets.user_image} alt='user' className='w-full
-            rounded-3xl'/> 
-        </motion.div>
+          <div className="profile-degree">
+            <span className="profile-degree__label">CURRENTLY</span>
+            <p>{profile.degree}</p>
+            <span>{profile.institution} · {profile.period}</span>
+          </div>
 
-        <motion.div
-        initial={{opacity: 0}}
-        whileInView={{opacity: 1}}
-        transition={{duration: 0.6, delay:0.8}}
-         className='flex-1'>
-            <p className='mb-10 max-w-2xl font-Ovo'>
-                I am a third year student at IIT Jodhpur.
-                I have worked on various projects like Speaker Classification, Hostel Allocation Website, An Interactive Game in C Language using SDL Library and so on.
-                I am passionate to learn and explore the ML Field but also have a fair amount of knowledge of Web Development.
-            </p>
-            <motion.ul
-            initial={{opacity: 0}}
-            whileInView={{opacity: 1}}
-            transition={{duration: 0.8, delay:1}} 
-            className='grid grid-cols-1 sm:grid-cols-3 gap-6
-            max-w-2xl'>
-                {infoList.map(({icon, iconDark, title, description}, 
-                    index)=>(
-
-                    <motion.li
-                    whileHover={{scale: 1.05}}
-                    className='border-[0.5px] border-gray-400
-                    rounded-xl p-6 cursor-pointer hover:bg-lightHover
-                    hover:-translate-y-1 duration-500 hover:shadow-black'
-                    key={index} >
-                        <Image src={icon} alt={title} className='w-7 mt-3'/>
-                        <h3 className='my-4 font-semibold text-gray-700'>{title}</h3>
-                        <p className='text-gray-600 text-sm'>{description}</p>
-                    </motion.li>
-
-                ))}
-            </motion.ul>
-
-            <motion.h4
-            initial={{opacity: 0, y:20}}
-            whileInView={{opacity: 1, y:0}}
-            transition={{duration: 0.5, delay:1.3}}
-            className='my-6 text-gray-700 font-Ovo font-semibold'>Tools I Use</motion.h4>
-
-            <motion.ul
-            initial={{opacity: 0}}
-            whileInView={{opacity: 1}}
-            transition={{duration: 0.5, delay:0.6}}
-            className='flex items-center gap-3 sm:gap-5'>
-                {toolsData.map((tool,index)=>(
-                    <motion.li
-                    whileHover={{scale: 1.1}}
-                     className='flex items-center justify-center
-                    w-12 sm:w-14 aspect-square border border-gray-400
-                    rounded-lg cursor-pointer hover:-translate-y-1 duration-500'
-                    key={index}>
-                        <Image src={tool} alt='Tool' className='w-5 sm:w-7' />
-                    </motion.li>
-                ))}
-            </motion.ul>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  )
+          <div className="profile-focus">
+            <p className="profile-focus__label">AREAS OF INTEREST</p>
+            <ul>
+              {profile.interests.map((interest) => (
+                <li key={interest}>{interest}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
-
-export default About
